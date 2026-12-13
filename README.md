@@ -3,12 +3,13 @@
 A **content-based** movie recommender built on the TMDB 5000 dataset. Pick a movie you like and get five similar titles with posters, served through a Streamlit web app.
 
 <!-- live:start -->
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Fmovie--recommendation-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/movie-recommendation/)
 [![CI](https://github.com/SumitDendage/Movie_recommondation/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/Movie_recommondation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+**Live demo: [sumitdendage-projects.netlify.app/movie-recommendation](https://sumitdendage-projects.netlify.app/movie-recommendation/)**
 
-![Screenshot of the website](docs/screenshot.jpg)
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/movie-recommendation/)
 <!-- live:end -->
 
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
@@ -59,10 +60,9 @@ streamlit run app.py
 
 ## Deployment
 
-The website is pre-built as static files in [`docs/`](docs/), so it needs no build step:
+Live at https://sumitdendage-projects.netlify.app/movie-recommendation/, hosted on Netlify together with my other project demos.
 
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/Movie_recommondation/
-- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
+The site is static files in [`docs/`](docs/) with no build step, so any static host can serve it: `netlify.toml` already points Netlify at `docs/`, and GitHub Pages works with *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
 
 ## Author
 
