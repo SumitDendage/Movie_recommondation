@@ -3,6 +3,7 @@
 A **content-based** movie recommender built on the TMDB 5000 dataset. Pick a movie you like and get five similar titles with posters, served through a Streamlit web app.
 
 <!-- live:start -->
+[![CI](https://github.com/SumitDendage/Movie_recommondation/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/Movie_recommondation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
