@@ -2,6 +2,14 @@
 
 A **content-based** movie recommender built on the TMDB 5000 dataset. Pick a movie you like and get five similar titles with posters, served through a Streamlit web app.
 
+<!-- live:start -->
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+
+![Screenshot of the website](docs/screenshot.jpg)
+<!-- live:end -->
+
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-CountVectorizer%20%7C%20cosine%20similarity-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-web%20app-FF4B4B?logo=streamlit&logoColor=white)
@@ -47,6 +55,13 @@ streamlit run app.py
 - TF-IDF or sentence embeddings instead of raw counts.
 - Store only the top-N neighbours per movie instead of the full similarity matrix to cut the model from ~180 MB to a few MB.
 - Blend with collaborative filtering from user ratings.
+
+## Deployment
+
+The website is pre-built as static files in [`docs/`](docs/), so it needs no build step:
+
+- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/Movie_recommondation/
+- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
 
 ## Author
 

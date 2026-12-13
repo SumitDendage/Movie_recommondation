@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Recommender System · Sumit Dendage</title>
+<meta name="description" content="Content-based recommender on the TMDB 5000 dataset: pick a movie and get five similar titles, served with Streamlit.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top"><a class="brand" href="https://github.com/SumitDendage/Movie_recommondation">SumitDendage/Movie_recommondation</a><div><a href="#notebooks">Notebooks</a><a href="#about">About</a><a href="https://github.com/SumitDendage/Movie_recommondation" class="gh">GitHub ↗</a></div></nav>
+    <h1>Movie Recommender System</h1>
+    <p class="tagline">Content-based recommender on the TMDB 5000 dataset: pick a movie and get five similar titles, served with Streamlit.</p>
+    <ul class="tech"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>Streamlit</li></ul>
+    <div class="stats"><div class="stat"><span>Movies</span><strong>≈4,800</strong></div><div class="stat"><span>Similarity</span><strong>Cosine</strong></div><div class="stat"><span>Recommendations</span><strong>Top 5</strong></div><div class="stat"><span>Notebooks</span><strong>1</strong></div></div>
+  </div>
+</header>
+<main class="wrap">
+  
+  
+  <section id="notebooks"><h2>Notebooks</h2><p class="sub">Full notebooks with code and saved outputs.</p><div class="nbs"><a class="nb" href="notebooks/notebook86c26b4f17.html"><strong>notebook86c26b4f17.ipynb</strong><span>40 cells · 40 code</span><em>Open rendered notebook →</em></a></div></section>
+  <section id="about" class="readme"><h2>About the project</h2><p>A <strong>content-based</strong> movie recommender built on the TMDB 5000 dataset. Pick a movie you like and get five similar titles with posters, served through a Streamlit web app.</p>
+<p>
+
+
+</p>
+<h2>How it works</h2>
+<ol>
+<li><strong>Data</strong> – merge <code>tmdb_5000_movies.csv</code> and <code>tmdb_5000_credits.csv</code> on title (≈4,800 movies).</li>
+<li><strong>Feature engineering</strong> – parse the JSON columns and keep genres, keywords, the top 3 cast members and the director; squash multi-word names (<code>Sam Worthington</code> → <code>SamWorthington</code>) so they act as single tokens.</li>
+<li><strong>Tags</strong> – combine overview + genres + keywords + cast + director into one "tags" text per movie.</li>
+<li><strong>Vectorise</strong> – <code>CountVectorizer(max_features=5000, stop_words="english")</code>.</li>
+<li><strong>Similarity</strong> – pairwise <strong>cosine similarity</strong> between all movie vectors.</li>
+<li><strong>Recommend</strong> – for the chosen movie, return the 5 most similar titles; the app fetches their posters from the TMDB API.</li>
+</ol>
+<h2>Project structure</h2>
+<pre><code class="language-text">├── notebook86c26b4f17.ipynb   # data preparation and model (Kaggle notebook)
+├── app.py                     # Streamlit app
+├── requirements.txt
+└── model/                     # created by you: movie_list.pkl, similarity.pkl (git-ignored, ~180 MB)
+</code></pre>
+<h2>Run it</h2>
+<pre><code class="language-bash">git clone https://github.com/SumitDendage/Movie_recommondation.git
+cd Movie_recommondation
+pip install -r requirements.txt
+</code></pre>
+<ol>
+<li>Run the notebook (on Kaggle with the <a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata">TMDB 5000 Movie Dataset</a>, or locally after downloading it). It writes <code>movie_list.pkl</code> and <code>similarity.pkl</code>; move both into a <code>model/</code> folder.</li>
+<li>Get a free API key from <a href="https://www.themoviedb.org/settings/api">themoviedb.org</a> for posters (optional — without it the app shows placeholders).</li>
+<li>Start the app:</li>
+</ol>
+<pre><code class="language-bash">export TMDB_API_KEY=your_key      # Windows PowerShell: $env:TMDB_API_KEY=&quot;your_key&quot;
+streamlit run app.py
+</code></pre>
+<h2>Next steps</h2>
+<ul>
+<li>TF-IDF or sentence embeddings instead of raw counts.</li>
+<li>Store only the top-N neighbours per movie instead of the full similarity matrix to cut the model from ~180 MB to a few MB.</li>
+<li>Blend with collaborative filtering from user ratings.</li>
+</ul>
+<h2>Author</h2>
+<p><strong>Sumit Dendage</strong> · <a href="https://github.com/SumitDendage">GitHub</a> · <a href="https://www.linkedin.com/in/sumit-dendage-636a50201">LinkedIn</a> · <a href="https://dendagesumitbalkrishna123.medium.com">Medium</a></p></section>
+  
+</main>
+<footer class="wrap"><span>By <a href="https://github.com/SumitDendage">Sumit Dendage</a></span><a href="https://github.com/SumitDendage/Movie_recommondation">Source code on GitHub</a></footer>
+</body>
+</html>
